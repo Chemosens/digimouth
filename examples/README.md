@@ -22,7 +22,7 @@ Two kinds of scripts:
    ```
 
 3. An internet connection is needed the first time, to download the in vivo data (see
-   below). The small in vitro data file is included in `data/`.
+   below). The small in vitro data files are included in `data/`.
 
 ## Reproducing the paper results (`digimouth_*`)
 
@@ -31,6 +31,8 @@ Two kinds of scripts:
 | `digimouth_protocol_simulation_clean.py` | **In vitro.** Aroma release in a closed vessel: effect of the model parameters, and protocols with swallow events and several stages. |
 | `digimouth_optim_in_vitro_y0_dependency.py` | **In vitro, fit on measurements** (data included in `data/`). Fits the convection model (`k`, `tMS`, and optionally `Kaw`) to three repetitions of isoamyl acetate release, one by one then all together. Shows how to make an initial condition depend on a fitted parameter (`y0_dependencies`: the initial gas concentration `Cg = Kaw × Cl`). |
 | `digimouth_optim_in_vitro_uncertainty.py` | **In vitro, uncertainty of the fitted parameters** (data included in `data/`). For each of the three replicates, compares the 95 % confidence intervals of `k` and `tMS` from the Jacobian, the independent bootstrap, the AR(1) parametric bootstrap and the block bootstrap (several block lengths), and shows the autocorrelation of the residuals. Takes a few minutes. |
+| `digimouth_optim_in_vitro_24april.ipynb` | **In vitro, one day of measurements** (data included in `data/`). Twelve runs of isoamyl acetate release recorded on the same day after 5, 10, 15 and 20 min of equilibrium: raw signal (decreasing along the day, which does not affect `k` since the model is linear in the concentrations), robust alignment on the start of the peak, fit of `k` and `tMS` on each run and on all runs together, and the case of one run whose shape the model cannot describe. |
+| `digimouth_optim_in_vitro_24april_calibration.ipynb` | **In vitro, calibration and validation** (same data). The 8 runs after 10, 15 and 20 min of equilibrium (without the run the model cannot describe): `k` and `tMS` fitted on 4 runs (separately, then together), the other 4 predicted with the mean of the separate fits or with the joint fit (`expe_all`), RMSE of fit and of prediction, residuals against time. |
 | `digimouth_optim_protocol_in_vitro.py` | **In vitro, multi-stage fit** (synthetic data). Same protocol as the events-and-stages figure (k × 10 at 50 s, vial opening at 100 s): fits a different `k` in each stage (`k@static`, `k@stirred`) and a shared `tMS` with `optim_param_protocol`, and checks that the known parameters are recovered. |
 | `digimouth_protocol_simulation_clean_in_vivo.py` | **In vivo, generic cases.** Solution and gel (solid) models with an idealised breathing signal: effect of swallows, chewing, temperature and product surface. |
 | `digimouth_protocol_simulation_from_all_evals_sol.py` | **In vivo, aroma solution, whole panel** (published data). For every subject and repetition, builds the solution model driven by the subject's own breathing and swallow times, simulates it, averages the simulations and compares the mean curve with the mean measured curve, for the two protocols (`fast` / `long`). Also shows, for one subject, the effect of multiplying a parameter (saliva flow, breathing flow, pharynx film volume, transfer coefficient) by a factor `dix`. |
