@@ -29,7 +29,8 @@ project.
 ## `in_vitro_isoamyl_acetate_24april.zip`
 
 Release of isoamyl acetate from an aqueous solution in a closed vial, measured by PTR-MS, twelve
-runs recorded on 24 April 2025 (runs `CSDA185`). Used by `digimouth_optim_in_vitro_24april.ipynb`.
+runs recorded on 24 April 2025 (runs `CSDA185`). Used by `digimouth_optim_in_vitro_24april.ipynb`
+and `digimouth_optim_in_vitro_24april_calibration.ipynb`.
 The archive contains a single file, `data.csv`, which pandas reads directly:
 `pd.read_csv("in_vitro_isoamyl_acetate_24april.zip")`.
 
